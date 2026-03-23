@@ -1,0 +1,24 @@
+zones:
+  - name: "ZONE_MAIN_A"
+    priority: 10
+    polygon:
+      - [0.0, 0.0]
+      - [1.4, 0.0]
+      - [1.4, 1.6]
+      - [0.0, 1.6]
+
+  - name: "ZONE_BUFFER"
+    priority: 20
+    polygon:
+      - [1.4, 0.0]
+      - [2.0, 0.0]
+      - [2.0, 1.6]
+      - [1.4, 1.6]
+
+  - name: "ZONE_MAIN_B"
+    priority: 10
+    polygon:
+      - [2.0, 0.0]
+      - [5.2, 0.0]
+      - [5.2, 1.6]
+      - [2.0, 1.6]

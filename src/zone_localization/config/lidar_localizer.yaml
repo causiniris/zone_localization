@@ -1,0 +1,21 @@
+lidar_localizer_node:
+  ros__parameters:
+    map_yaml: ""
+    scan_topic: "/scan"
+    base_frame: "base_link"
+    map_frame: "map"
+
+    init_x: 0.6
+    init_y: 0.8
+    init_yaw: 0.0
+
+    search_dx: 0.05
+    search_dy: 0.05
+    search_dyaw: 0.04
+    search_nx: 4
+    search_ny: 4
+    search_nyaw: 4
+
+    max_range: 8.0
+    score_reject_th: 0.35
+    publish_tf: true

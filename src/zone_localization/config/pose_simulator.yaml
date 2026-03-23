@@ -1,0 +1,14 @@
+pose_simulator_node:
+  ros__parameters:
+    frame_id: "map"
+    topic_name: "/fake_pose"
+    map_width_m: 5.2
+    map_height_m: 1.6
+    pixels_per_meter: 220.0
+    step_m: 0.05
+    yaw_step_deg: 5.0
+    publish_rate_hz: 20.0
+    window_name: "Pose Simulator (WASD/Arrows, Q/E yaw, click to set)"
+    init_x: 1.0
+    init_y: 0.8
+    init_yaw_deg: 0.0

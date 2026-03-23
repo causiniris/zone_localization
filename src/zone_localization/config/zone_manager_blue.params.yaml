@@ -1,0 +1,12 @@
+zone_manager_node:
+  ros__parameters:
+    base_frame: "base_link"
+    global_frame: "map"
+    allow_fallback_to_odom: true
+    use_tf: true
+    update_rate: 10.0
+    debounce_sec: 0.6
+    hysteresis_m: 0.15
+    use_fixed_pose: false
+    fixed_pose_xy: [0.5, 0.5]
+    zones_file: ""   # launch里覆盖
