@@ -1,0 +1,64 @@
+slam_toolbox:
+  ros__parameters:
+
+    # ── 基本模式 ──────────────────────────────────────────────────────────
+    # 本文件用于 localization_launch.py（基于已有 posegraph/map 的纯定位模式）
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # ── 坐标系 ────────────────────────────────────────────────────────────
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    use_map_saver: false
+
+    # ── 定位模式：加载已有地图 ────────────────────────────────────────────
+    # 若使用 slam_toolbox posegraph（.posegraph/.data），设置此路径（不含扩展名）
+    # 例：map_file_name: /home/causin/zone_localization/src/zone_localization/maps/mymap
+    # 若不填，节点会等待 /slam_toolbox/deserialize_map 服务调用
+    map_file_name: ""
+    map_start_pose: [0.0, 0.0, 0.0]   # 初始化位姿 [x, y, yaw]（米，弧度）
+    map_start_at_dock: false
+
+    # ── 没有里程计时 ──────────────────────────────────────────────────────
+    use_imu_data: false
+
+    # ── 性能参数 ──────────────────────────────────────────────────────────
+    throttle_scans: 1
+    transform_publish_period: 0.02
+    map_update_interval: 10.0         # 定位模式不主动更新地图，周期可拉长
+    resolution: 0.05
+    max_laser_range: 12.0             # 最大使用测距（米，YDX3YB-1 量程约12m）
+    minimum_time_interval: 0.3
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+
+    # ── 回环检测（定位模式保持较保守） ───────────────────────────────────
+    loop_search_maximum_distance: 3.0
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.45
+
+    # ── 相关性（scan matching）────────────────────────────────────────────
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_resolution: 0.01
+    correlation_search_space_smear_deviation: 0.1
+
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    distance_decomposition_model: LINEAR_DECOMPOSITION
+    minimum_travel_distance: 0.3
+    minimum_travel_heading: 0.3
+    scan_buffer_size: 10
+    scan_buffer_maximum_scan_distance: 10.0
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 1.5
